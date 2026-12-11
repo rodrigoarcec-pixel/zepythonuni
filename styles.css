@@ -511,6 +511,8 @@
       box-shadow: var(--shadow-md);
       padding: 8px;
       z-index: 40;
+      max-height: 60vh;
+      overflow-y: auto;
     }
 
     .course-option {
@@ -1213,3 +1215,112 @@
       display: flex;
       gap: 8px;
     }
+
+/* Interfaz de cursos más notable */
+.course-banner { padding: 26px 28px; border-radius: 24px; box-shadow: 0 8px 0 rgba(0,0,0,.18); position: relative; overflow: hidden; }
+.course-banner h2 { font-size: 1.7rem; line-height: 1.15; }
+.course-progress { margin-top: 14px; height: 12px; border-radius: 99px; background: rgba(255,255,255,.3); overflow: hidden; }
+.course-progress > div { height: 100%; background: #fff; border-radius: 99px; transition: width .4s ease; }
+.course-progress-label { margin-top: 6px; font-size: .8rem; font-weight: 900; opacity: .95; }
+.course-picker-btn { border-color: var(--teal); box-shadow: 0 3px 0 var(--teal-dark); font-size: 1rem; padding: 10px 16px; }
+.course-option { padding: 12px 14px; font-size: .95rem; }
+.course-option.active { box-shadow: inset 4px 0 0 var(--teal); }
+
+/* =========================================================================
+   11. REALCE VISUAL DE CURSOS FIIS-UNI (SÍLABO POR NIVELES)
+   ========================================================================= */
+.course-banner {
+  padding: 26px 28px;
+  border-radius: 24px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16), 0 6px 0 rgba(0, 0, 0, 0.16);
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+.course-banner::after {
+  content: '';
+  position: absolute;
+  top: -35%;
+  right: -10%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.10);
+  pointer-events: none;
+}
+
+.course-banner h2 {
+  font-size: 1.72rem;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.course-progress {
+  margin-top: 14px;
+  height: 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.course-progress > div {
+  height: 100%;
+  background: #FFFFFF;
+  border-radius: 999px;
+  transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.course-progress-label {
+  margin-top: 7px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  opacity: 0.96;
+}
+
+.course-picker-btn {
+  border-color: var(--teal);
+  box-shadow: 0 4px 0 var(--teal-dark);
+  font-size: 0.98rem;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0FDFA 100%);
+}
+
+.course-dropdown {
+  width: 310px;
+  border-color: var(--teal);
+  box-shadow: 0 14px 32px rgba(13, 148, 136, 0.20);
+}
+
+.course-option {
+  padding: 12px 14px;
+  font-size: 0.93rem;
+  border: 1.5px solid transparent;
+  margin-bottom: 4px;
+}
+
+.course-option:hover {
+  border-color: var(--border);
+  transform: translateX(2px);
+}
+
+.course-option.active {
+  box-shadow: inset 4px 0 0 var(--teal);
+  border-color: #99F6E4;
+}
+
+.blitz-grid .card {
+  border-width: 2px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.blitz-grid .card:hover {
+  transform: translateY(-4px);
+  border-color: var(--teal);
+  box-shadow: 0 12px 24px rgba(13, 148, 136, 0.14);
+}
+
+.node-title {
+  max-width: 240px;
+}
