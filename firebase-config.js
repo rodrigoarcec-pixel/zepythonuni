@@ -1,10 +1,10 @@
-// ZePython: pega aquí la configuración WEB de tu proyecto Firebase.
-// Firebase Console > Configuración del proyecto > Tus aplicaciones > SDK setup and configuration.
+// Configuración WEB de Firebase para ZePython (zepython-a2ca9)
 export const firebaseConfig = {
-  apiKey: "PEGA_AQUI_apiKey",
-  authDomain: "PEGA_AQUI_authDomain",
-  projectId: "PEGA_AQUI_projectId",
-  storageBucket: "PEGA_AQUI_storageBucket",
-  messagingSenderId: "PEGA_AQUI_messagingSenderId",
-  appId: "PEGA_AQUI_appId"
+  apiKey: "AIzaSyDOsEIOYfLOqiR-N2XkFqLDhgXeTpy01g8",
+  authDomain: "zepython-a2ca9.firebaseapp.com",
+  projectId: "zepython-a2ca9",
+  storageBucket: "zepython-a2ca9.firebasestorage.app",
+  messagingSenderId: "372263963706",
+  appId: "1:372263963706:web:b78a18d1fbf2b1e2903903",
+  measurementId: "G-1V1BJMZVXF"
 };
