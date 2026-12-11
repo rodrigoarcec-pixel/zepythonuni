@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Perfiles: cualquier usuario autenticado puede leer el perfil básico
+    // para mostrar contactos y ranking; solo el dueño puede modificarlo.
+    match /accounts/{uid} {
+      allow read: if request.auth != null;
+      allow create, update, delete: if request.auth != null
+                                    && request.auth.uid == uid;
+    }
+
+    // Mensajes: reglas provisionales para mantener la mensajería actual.
+    // La app actual escucha la colección completa, por eso cualquier usuario
+    // autenticado puede leerla. No envíes información privada por este chat.
+    match /artifacts/{appId}/public/data/messages/{messageId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+                    && request.resource.data.fromUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Bloquea cualquier otra ruta no declarada.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
